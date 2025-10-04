@@ -9,24 +9,42 @@ const menuItems = document.querySelectorAll(".menu_link");
 const navLinks = document.querySelectorAll(".menu_link");
 const authBtns = document.querySelectorAll(".menu_btn");
 
-window.addEventListener("scroll", () => throttledHideMenu(this.scrollY, menu, menuBack));
-
 windowWidth > 991 ? menu.classList.add("active") : null;
 
-const throttledHideMenu = throttle(hideMenu, 120);
+class HideMenu {
+    scrollPrev = 0;
+    constructor() {}
 
-function hideMenu(scroll, block) {
-    if (windowWidth > 991) {
-        return (() => {
-            if (scroll > 100 && scroll - this.scrollPrev > 0) {
-                block.classList.remove("active");
-            } else {
-                block.classList.add("active"); 
-            }
-            this.scrollPrev = scroll;
-        })()
+    hider(scroll, block, width) {
+        if (width > 991) {
+            return (() => {
+                scroll > 100 && scroll - this.scrollPrev > 0 
+                    ? block.classList.remove("active")
+                    : block.classList.add("active"); 
+
+                this.scrollPrev = scroll;
+            })()
+        }
     }
 }
+
+const throttledHideMenu = throttle(new HideMenu().hider, 120);
+window.addEventListener("scroll", () => throttledHideMenu(this.scrollY, menu, windowWidth));
+
+// const throttledHideMenu = throttle(hideMenu, 120);
+
+// function hideMenu(scroll, block) {
+//     if (windowWidth > 991) {
+//         return (() => {
+//             if (scroll > 100 && scroll - this.scrollPrev > 0) {
+//                 block.classList.remove("active");
+//             } else {
+//                 block.classList.add("active"); 
+//             }
+//             this.scrollPrev = scroll;
+//         })()
+//     }
+// }
 
 navLinks.forEach(link => {
     link.addEventListener("click", () => {
